@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  .container
+    h2 Uploaded Files
+    if !files || files.length === 0
+      p No files uploaded yet.
+    else
+      ul.files-list
+        each file in files
+          li.files-item
+            p.file-name #{file.originalname}
+            a.button-link(href=`/storage/${file.filename}`, download=file.originalname) Download
+
